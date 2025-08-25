@@ -28,6 +28,11 @@ class UserViewSet(viewsets.ModelViewSet):
             # Ro'yxatni faqat Admin ko'ra oladi
             permission_classes = [permissions.IsAdminUser] 
         return [permission() for permission in permission_classes]
+    
+    
+    
+
+
 
     def get_queryset(self):
         """

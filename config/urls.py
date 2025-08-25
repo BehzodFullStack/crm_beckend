@@ -23,7 +23,7 @@ from rest_framework_simplejwt.views import (
 
 schema_view = get_schema_view(
    openapi.Info(
-      title="Snippets API",
+      title="CRM API",
       default_version='v1',
       description="Test description",
       terms_of_service="https://www.google.com/policies/terms/",
@@ -41,6 +41,14 @@ urlpatterns = [
     # API base url
     path('api/', include([
         path('accounts/', include('apps.accounts.urls')),
+        path('courses/', include('apps.courses.urls')), # QO'SHILDI
+        path('rooms/', include('apps.rooms.urls')),   # QO'SHILDI
+        path('groups/', include('apps.groups.urls')),  # QO'SHILDI
+        path('schedules/', include('apps.schedules.urls')), # QO'SHILDI
+        path('payments/', include('apps.payments.urls')),  # QO'SHILDI
+        path('', include('apps.attendance.urls')), # QO'SHILDI
+        path('', include('apps.exams.urls')),     # QO'SHILDI
+
         
         # JWT Token URLs
         path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),

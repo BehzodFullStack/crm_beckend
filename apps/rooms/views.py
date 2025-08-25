@@ -1,3 +1,9 @@
-from django.shortcuts import render
+from rest_framework import viewsets
+from .models import Room
+from .serializers import RoomSerializer
+from apps.accounts.permissions import IsAdminOrReadOnly
 
-# Create your views here.
+class RoomViewSet(viewsets.ModelViewSet):
+    queryset = Room.objects.filter(is_active=True)
+    serializer_class = RoomSerializer
+    permission_classes = [IsAdminOrReadOnly]

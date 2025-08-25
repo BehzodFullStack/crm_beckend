@@ -1,3 +1,10 @@
-from django.shortcuts import render
+from rest_framework import viewsets
+from .models import Lesson
+from .serializers import LessonSerializer
+from apps.accounts.permissions import IsAdminOrReadOnly
 
-# Create your views here.
+class LessonViewSet(viewsets.ModelViewSet):
+    queryset = Lesson.objects.select_related('group', 'room').all()
+    serializer_class = LessonSerializer
+    permission_classes = [IsAdminOrReadOnly]
+    filterset_fields = ['group', 'room', 'weekday'] # ?group=<id> kabi filtrlash uchun
