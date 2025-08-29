@@ -157,6 +157,7 @@ INSTALLED_APPS = [
     'django_filters',
     'simple_history',
     'drf_yasg',
+    'corsheaders',
 
     # Local apps
     'apps.accounts',
@@ -182,7 +183,12 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'simple_history.middleware.HistoryRequestMiddleware', # django-simple-history
+]
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
 ]
 
 ROOT_URLCONF = 'config.urls'
